@@ -230,10 +230,78 @@ const Settings: React.FC = () => {
                   onChange={e => setSettings({...settings, ai_model: e.target.value})}
                   className="w-full ios-input px-4 py-3 rounded-xl"
                 >
-                  <option value="qwen-plus">通义千问 Plus</option>
-                  <option value="qwen-turbo">通义千问 Turbo</option>
-                  <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
-                  <option value="gpt-4">GPT-4</option>
+                  <optgroup label="── 国内模型 ──────────────">
+                    <option disabled></option>
+                  </optgroup>
+                  <optgroup label="通义千问（阿里云）">
+                    <option value="qwen-max">Qwen Max（最强）</option>
+                    <option value="qwen-plus">Qwen Plus（推荐）</option>
+                    <option value="qwen-turbo">Qwen Turbo（快速）</option>
+                    <option value="qwen-long">Qwen Long（长文本）</option>
+                  </optgroup>
+                  <optgroup label="DeepSeek">
+                    <option value="deepseek-chat">DeepSeek V3（推荐）</option>
+                    <option value="deepseek-reasoner">DeepSeek R1（推理）</option>
+                  </optgroup>
+                  <optgroup label="智谱 AI（GLM）">
+                    <option value="glm-4">GLM-4</option>
+                    <option value="glm-4-air">GLM-4 Air（轻量）</option>
+                    <option value="glm-4-flash">GLM-4 Flash（免费）</option>
+                  </optgroup>
+                  <optgroup label="Moonshot（月之暗面）">
+                    <option value="moonshot-v1-8k">Moonshot 8K</option>
+                    <option value="moonshot-v1-32k">Moonshot 32K</option>
+                    <option value="moonshot-v1-128k">Moonshot 128K</option>
+                  </optgroup>
+                  <optgroup label="零一万物">
+                    <option value="yi-lightning">Yi Lightning（快速）</option>
+                    <option value="yi-large">Yi Large</option>
+                  </optgroup>
+                  <optgroup label="百川 AI">
+                    <option value="Baichuan4">Baichuan4</option>
+                    <option value="Baichuan3-Turbo">Baichuan3 Turbo</option>
+                  </optgroup>
+                  <optgroup label="MiniMax">
+                    <option value="abab6.5s-chat">MiniMax abab6.5s</option>
+                    <option value="abab5.5-chat">MiniMax abab5.5</option>
+                  </optgroup>
+                  <optgroup label="讯飞星火">
+                    <option value="spark-max">Spark Max</option>
+                    <option value="spark-pro">Spark Pro</option>
+                  </optgroup>
+                  <optgroup label="── 国际模型 ──────────────">
+                    <option disabled></option>
+                  </optgroup>
+                  <optgroup label="OpenAI">
+                    <option value="gpt-5.3-codex">GPT-5.3 Codex（最新·代码）</option>
+                    <option value="gpt-4o">GPT-4o</option>
+                    <option value="gpt-4o-mini">GPT-4o Mini（轻量）</option>
+                    <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                    <option value="o1">o1（推理）</option>
+                    <option value="o1-mini">o1 Mini（推理）</option>
+                    <option value="o3-mini">o3 Mini（推理）</option>
+                  </optgroup>
+                  <optgroup label="Anthropic Claude">
+                    <option value="claude-opus-4-6">Claude Opus 4.6（最强）</option>
+                    <option value="claude-sonnet-4-6">Claude Sonnet 4.6（推荐）</option>
+                    <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5（快速）</option>
+                    <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                  </optgroup>
+                  <optgroup label="Google Gemini">
+                    <option value="gemini-2.0-flash">Gemini 2.0 Flash（推荐）</option>
+                    <option value="gemini-2.0-pro">Gemini 2.0 Pro</option>
+                    <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                    <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                  </optgroup>
+                  <optgroup label="Meta Llama">
+                    <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+                    <option value="llama-3.1-405b-reasoning">Llama 3.1 405B</option>
+                  </optgroup>
+                  <optgroup label="Mistral">
+                    <option value="mistral-large-latest">Mistral Large</option>
+                    <option value="mistral-small-latest">Mistral Small</option>
+                  </optgroup>
                 </select>
               </div>
 
@@ -248,10 +316,20 @@ const Settings: React.FC = () => {
               </div>
 
               <div className="p-3 bg-amber-50 rounded-xl text-xs text-amber-700">
-                <strong>常见 AI 服务:</strong>
+                <strong>常见 API 地址（Base URL）：</strong>
                 <ul className="list-disc list-inside mt-1 space-y-0.5">
-                  <li>阿里云通义千问: https://dashscope.aliyuncs.com/compatible-mode/v1</li>
-                  <li>OpenAI: https://api.openai.com/v1</li>
+                  <li>通义千问：https://dashscope.aliyuncs.com/compatible-mode/v1</li>
+                  <li>DeepSeek：https://api.deepseek.com/v1</li>
+                  <li>智谱 AI：https://open.bigmodel.cn/api/paas/v4</li>
+                  <li>Moonshot：https://api.moonshot.cn/v1</li>
+                  <li>零一万物：https://api.lingyiwanwu.com/v1</li>
+                  <li>百川：https://api.baichuan-ai.com/v1</li>
+                  <li>MiniMax：https://api.minimax.chat/v1</li>
+                  <li>OpenAI：https://api.openai.com/v1</li>
+                  <li>Claude：https://api.anthropic.com/v1</li>
+                  <li>Gemini：https://generativelanguage.googleapis.com/v1beta/openai</li>
+                  <li>Groq（Llama）：https://api.groq.com/openai/v1</li>
+                  <li>Mistral：https://api.mistral.ai/v1</li>
                 </ul>
               </div>
             </div>

@@ -669,6 +669,13 @@ class DBManager:
                 self.set_system_setting("db_version", "1.5", "数据库版本号")
                 logger.info("数据库升级到版本1.5完成")
 
+            # 升级到版本1.6 - 为orders表添加receiver_city字段
+            if current_version < "1.6":
+                logger.info("开始升级数据库到版本1.6...")
+                self._add_receiver_city_column(cursor)
+                self.set_system_setting("db_version", "1.6", "数据库版本号")
+                logger.info("数据库升级到版本1.6完成")
+
             # 迁移遗留数据（在所有版本升级完成后执行）
             self.migrate_legacy_data(cursor)
 
@@ -676,6 +683,14 @@ class DBManager:
             logger.error(f"数据库版本检查或升级失败: {e}")
             raise
             
+    def _add_receiver_city_column(self, cursor):
+        """为orders表添加receiver_city字段"""
+        try:
+            self._execute_sql(cursor, "SELECT receiver_city FROM orders LIMIT 1")
+        except Exception:
+            self._execute_sql(cursor, "ALTER TABLE orders ADD COLUMN receiver_city TEXT DEFAULT ''")
+            logger.info("为orders表添加receiver_city字段")
+
     def update_admin_user_id(self, cursor):
         """更新admin用户ID"""
         try:
@@ -811,6 +826,13 @@ class DBManager:
                     # receiver_address字段不存在，需要添加
                     self._execute_sql(cursor, "ALTER TABLE orders ADD COLUMN receiver_address TEXT")
                     logger.info("为orders表添加receiver_address字段")
+
+                # 检查orders表是否有receiver_city字段
+                try:
+                    self._execute_sql(cursor, "SELECT receiver_city FROM orders LIMIT 1")
+                except sqlite3.OperationalError:
+                    self._execute_sql(cursor, "ALTER TABLE orders ADD COLUMN receiver_city TEXT DEFAULT ''")
+                    logger.info("为orders表添加receiver_city字段")
 
                 # 检查orders表是否有system_shipped字段（系统是否已发货）
                 try:

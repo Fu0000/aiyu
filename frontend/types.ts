@@ -116,9 +116,12 @@ export interface Item {
   item_id: string;
   item_title?: string;
   item_price?: string;
-  item_image?: string; // Inferred from common usage, though not explicitly in list model sometimes
+  item_image?: string;
+  item_detail?: string; // JSON 字符串，含 pic_info.picUrl
+  item_description?: string;
   item_category?: string;
   is_multi_spec?: number | boolean;
+  is_multi_qty_ship?: number | boolean;
   created_at?: string;
 }
 

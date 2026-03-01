@@ -4,12 +4,13 @@
 
 **现代化的闲鱼自动回复与管理平台 - 商务专业风格 UI**
 
-[![GitHub](https://img.shields.io/badge/GitHub-23Star%2Fxianyu--super--butler-blue?logo=github)](https://github.com/23Star/xianyu-super-butler)
+[![GitHub](https://img.shields.io/badge/GitHub-Fu0000%2Faiyu-blue?logo=github)](https://github.com/Fu0000/aiyu)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React-18-blue.svg)](https://reactjs.org/)
+[![Docker](https://img.shields.io/badge/Docker-支持-2496ED?logo=docker)](https://github.com/Fu0000/aiyu)
 
-基于 [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) 二次开发 · 全新 UI · 持续更新
+基于 [zhinianboke/xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) 二次开发 · 全新 UI · Docker 一键部署 · 持续更新
 
 </div>
 
@@ -76,12 +77,30 @@
 
 ## 🚀 使用方法
 
-### 快速启动
+### 方式一：Docker 部署（推荐）
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/23Star/xianyu-super-butler.git
-cd xianyu-super-butler
+git clone https://github.com/Fu0000/aiyu.git
+cd aiyu
+
+# 2. 复制并配置环境变量
+cp .env.example .env
+# 编辑 .env 设置 ADMIN_PASSWORD 和 JWT_SECRET_KEY
+
+# 3. 启动服务
+docker compose -f docker-compose-prod.yml up -d
+
+# 4. 访问应用
+# 浏览器打开 http://localhost:8080
+```
+
+### 方式二：本地启动
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/Fu0000/aiyu.git
+cd aiyu
 
 # 2. 安装依赖
 pip install -r requirements.txt
@@ -148,6 +167,13 @@ npm run dev
 ---
 
 ## 🔄 更新日志
+
+### 🐛 修复：商品列表图片显示与添加弹窗 (2026-03-01)
+- **修复商品图片不显示** - 从 `item_detail` JSON 字段中提取 `pic_info.picUrl`，兼容 `detail_params.picUrl` 备用路径
+- **修复添加商品按钮无反应** - 补充缺失的"添加商品"与"编辑商品" Modal 弹窗 JSX
+- **新增 Docker 生产部署支持** - 提供 `Dockerfile`、`docker-compose-prod.yml`、`entrypoint.sh` 与 `.env.example`
+- **AI 模型列表扩充** - 支持通义千问、DeepSeek、智谱 AI、Moonshot、GPT-5.3-Codex 等 40+ 主流模型
+- **修复 DB 迁移** - 补充 `receiver_city` 字段迁移，修复仪表盘 500 错误
 
 ### ✨ 新增：订单列表单条订单操作 (2026-02-20)
 - **单条订单同步** - 点击同步按钮可单独刷新该订单最新状态
@@ -233,7 +259,7 @@ npm run dev
 
 ## 📊 Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=23Star/xianyu-super-butler&type=Date)](https://star-history.com/#23Star/xianyu-super-butler&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Fu0000/aiyu&type=Date)](https://star-history.com/#Fu0000/aiyu&Date)
 
 ---
 
@@ -241,8 +267,8 @@ npm run dev
 
 **如果对您有帮助，请给个 Star ⭐**
 
-Made with ❤️ by [23Star](https://github.com/23Star)
+Made with ❤️ by [Fu0000](https://github.com/Fu0000)
 
-基于 [xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) 开发
+基于 [xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) 及 [xianyu-super-butler](https://github.com/23Star/xianyu-super-butler) 开发
 
 </div>

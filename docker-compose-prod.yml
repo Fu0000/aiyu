@@ -1,0 +1,53 @@
+services:
+  # ── 应用 ────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xianyu-super-butler:latest
+    container_name: xianyu-app
+    restart: unless-stopped
+    user: "0:0"
+    expose:
+      - "8080"
+    volumes:
+      - ./data:/app/data:rw
+      - ./logs:/app/logs:rw
+      - ./backups:/app/backups:rw
+      - ./global_config.yml:/app/global_config.yml:ro
+    environment:
+      - TZ=Asia/Shanghai
+      - DB_PATH=/app/data/xianyu_data.db
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?请在 .env 中设置 ADMIN_PASSWORD}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?请在 .env 中设置 JWT_SECRET_KEY}
+      - SESSION_TIMEOUT=${SESSION_TIMEOUT:-86400}
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ── Nginx 反向代理 + SSL ─────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: xianyu-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

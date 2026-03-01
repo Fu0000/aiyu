@@ -92,6 +92,7 @@ config.*.yml
 
 # 前端相关（保留源码用于构建，排除依赖和构建产物）
 frontend/node_modules/
+!frontend/lib/
 frontend/dist/
 frontend/.vite/
 frontend/coverage/
